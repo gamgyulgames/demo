@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gamgyul Games">
+<meta property="og:title" content="감귤게임즈 데모">
+<meta property="og:description" content="해 보고 싶은 게임을 골라 바로 해 보세요!">
+<meta property="og:url" content="https://gamgyulgames.github.io/demo/">
+<meta property="og:image" content="https://gamgyulgames.github.io/demo/preview.png?v=0e568ee2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>Gamgyul Games 데모</title>
+<link rel="icon" href="gamgyul.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(#ffd08a,#fff1cf 62%);color:#2b2140;font:18px/1.5 Jua,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:hidden}
+header{text-align:center;padding:40px 16px 4px;margin-top:auto}
+h1{margin:0}h1 img{display:block;width:min(86%,500px);margin:0 auto}
+header p{margin:10px 0 0;font-size:22px}
+main{width:100%;max-width:980px;margin:0 auto;padding:24px 20px 40px;display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+a{display:flex;flex-direction:column;background:#fff;border:6px solid #fff;border-radius:28px;color:inherit;text-decoration:none;box-shadow:0 8px 0 #7a3d0a30;transition:transform .18s}
+@media(min-width:720px){a:nth-child(odd){transform:rotate(-1.2deg)}a:nth-child(even){transform:rotate(1.2deg)}}
+main a:hover{transform:translateY(-8px)}main a:active{transform:translateY(3px)}
+a:focus-visible{outline:4px solid #4a6cf7;outline-offset:3px}
+.pic{height:200px;border-radius:22px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.pic .wide{width:100%;height:100%;object-fit:cover;object-position:68% 50%;transition:transform .3s}
+.pic .row{width:100%;display:block}
+.crew{position:relative;width:calc(100% - 24px);margin-bottom:22px}.crew .row+.row{position:absolute;inset:0}
+.crew .row{clip-path:inset(-60px var(--b) 0 var(--a));animation:hop 1.5s calc(.8s + var(--i)*.13s) 1}
+a:hover .wide{transform:scale(1.06)}a:hover .crew .row{animation:hop2 1.5s calc(var(--i)*.13s) infinite}
+.in{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1}
+h2{font-size:32px;line-height:1.2;margin:0 0 4px;font-weight:400}
+.in p{margin:0 0 16px;color:#4a4060}
+.new{background:#ff7a45;color:#2b2140;border-radius:12px;padding:2px 10px;font-size:18px;margin-left:10px;vertical-align:middle;white-space:nowrap}
+/* 아직 없는 게임 자리: 판자를 엇갈려 박고 팻말을 걸었다 */
+.soon{position:relative;min-height:230px;border:6px solid #fff;border-radius:28px;background:#5b4030;box-shadow:0 8px 0 #7a3d0a30;overflow:hidden}
+.soon i{position:absolute;left:-6%;right:-6%;height:21%;background:radial-gradient(circle at 9% 50%,#4a3526 5px,#0000 6px),radial-gradient(circle at 91% 50%,#4a3526 5px,#0000 6px),linear-gradient(#0000 46%,#a8713f 46% 50%,#0000 50%),#c98d55;border:3px solid #8a5a30;border-radius:6px;box-shadow:0 6px 0 #0003;top:var(--y);transform:rotate(var(--r))}
+.soon i:nth-child(1){--y:4%;--r:-3deg}.soon i:nth-child(2){--y:28%;--r:2deg;background-color:#bd8049}.soon i:nth-child(3){--y:52%;--r:-2deg}.soon i:nth-child(4){--y:76%;--r:3deg;background-color:#bd8049}
+.soon b{position:absolute;left:50%;top:50%;font-weight:400;font-size:34px;line-height:1;padding:20px 30px;background:#fff6dc;border:5px solid #7a4a22;border-radius:14px;box-shadow:0 7px 0 #0004;white-space:nowrap;translate:-50% -30%;transform-origin:50% -58px;animation:sway 4s ease-in-out infinite}
+.soon svg{position:absolute;left:0;bottom:100%;width:100%;height:58px;margin-bottom:-12px;overflow:visible}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
+.go{margin-top:auto;border-radius:18px;padding:12px;text-align:center;font-size:22px;box-shadow:0 5px 0 #0003}
+.hill{margin-top:auto;position:relative;height:110px;overflow-x:clip}
+.hill:before{content:"";position:absolute;inset:34px -12% 0;background:#8fcf6a;border-radius:50% 50% 0 0/70px 70px 0 0}
+.hill img{position:absolute;width:var(--s);left:var(--x);bottom:var(--y);transform:rotate(var(--r))}
+@keyframes hop{0%,32%,to{transform:none}16%{transform:translateY(-34px)}}
+@keyframes hop2{0%,32%,to{transform:none}16%{transform:translateY(-34px)}}
+@media(max-width:600px){.hill img:nth-child(n+4){display:none}.hill{height:90px}header{padding-top:28px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><h1><img src="logo.png" alt="Gamgyul Games"></h1><p>해 보고 싶은 게임을 골라 주세요!</p></header>
+<main><a href="cardwalk/" data-key="cardwalk" data-n="15"><div class="pic" style="background:linear-gradient(#9fddf6 150px,#7ad860 0)"><img class="wide" src="cardwalk/hero.jpg" alt="카드로 만든 길을 도둑이 걸어가고, 끝에서 파란 마법사가 상자를 지키는 장면"></div><div class="in"><h2>Cardwalk</h2><p>포커 카드로 길을 깔아 도둑을 막는 퍼즐</p><span class="go" style="background:#ffd23f">놀러 가기</span></div></a>
+<a href="lairkeeper/" data-key="lairkeeper" data-n="7"><div class="pic" style="background:linear-gradient(#ffe08a 150px,#8fcf6a 0)"><img class="row" data-cut="0 20.77 35.62 53.85 66.69 83.62 100" src="lairkeeper/family.webp" alt="굴 식구들이 한 줄로 서 있는 모습"></div><div class="in"><h2>Lairkeeper</h2><p>카드를 줄 세워 굴을 지키는 카드 게임</p><span class="go" style="background:#ff9f5a">놀러 가기</span></div></a></main>
+<div class="hill" aria-hidden="true"><img src="gamgyul.svg" alt="" style="--s:76px;--x:9%;--y:34px;--r:-14deg"><img src="gamgyul.svg" alt="" style="--s:52px;--x:calc(9% + 66px);--y:32px;--r:12deg"><img src="gamgyul.svg" alt="" style="--s:64px;--x:82%;--y:36px;--r:10deg"><img src="gamgyul.svg" alt="" style="--s:46px;--x:60%;--y:52px;--r:-8deg"></div>
+<script>
+// 마지막으로 한 뒤에 바뀐 게임에 표시한다(번호는 바로 하기가 적어 둔다)
+for(const a of document.querySelectorAll('main a')){let p=null;try{p=localStorage.getItem('played-'+a.dataset.key)}catch{}if(p!==null&&+a.dataset.n>+p){const s=document.createElement('span');s.className='new';s.textContent='새로 바뀜';a.querySelector('h2').append(s)}}
+// 굴 식구 그림 한 장을 여섯 명으로 나눠 차례로 뛰게 한다. 나누는 자리(data-cut)는 식구 사이 빈틈의 %이고 games.json에만 적는다
+for(const im of document.querySelectorAll('.row')){
+ const cut=im.dataset.cut.split(' ').map(Number),crew=document.createElement('div');crew.className='crew';im.replaceWith(crew);
+ for(let i=0;i<6;i++){const c=im.cloneNode();if(i)c.alt='';c.style.cssText=`--i:${i};--a:${cut[i]}%;--b:${100-cut[i+1]}%`;crew.append(c)}
+}
+</script>
+</body>
+</html>

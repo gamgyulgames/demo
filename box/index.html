@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>한마디함</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:#8fcf6a;color:#2b2140;font:18px/1.6 Jua,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+header{background:#ffe08a;padding:26px 16px 20px;text-align:center}
+h1{font-size:clamp(38px,8vw,54px);line-height:1.05;margin:0 0 6px;font-weight:400}
+header p{margin:0}
+nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+button{border:0;border-radius:16px;background:#fff;color:inherit;font:inherit;padding:8px 18px;min-height:44px;cursor:pointer;box-shadow:0 4px 0 #0002}
+button[aria-pressed=true]{background:#ff9f5a}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #0002}
+:focus-visible{outline:4px solid #4a6cf7;outline-offset:2px}
+main{max-width:760px;margin:0 auto;padding:24px 16px 56px;display:grid;gap:18px}
+article{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:start}
+.who{width:72px;height:72px;background:url(friends.png) 0 0/72px 432px;image-rendering:pixelated}
+.card{display:grid;place-items:center;width:54px;height:70px;margin:0 9px;border-radius:10px;background:#fff;font-size:34px;box-shadow:0 4px 0 #0003}
+.say{background:#fff;border-radius:4px 22px 22px 22px;padding:16px 20px;box-shadow:0 5px 0 #0002}
+.top{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:15px;color:#5c5170}
+.from{background:#ffe08a;color:#2b2140;border-radius:10px;padding:0 9px}.new{background:#d6336c;color:#fff;border-radius:10px;padding:0 9px}
+.text{white-space:pre-wrap;margin:6px 0 0}
+summary{cursor:pointer;margin-top:8px;font-size:16px;color:#5c5170}.log{font-size:15px;background:#f6f2e6;border-radius:12px;padding:10px 14px;max-height:320px;overflow:auto}
+.cut{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:8;overflow:hidden}.more{min-height:0;padding:2px 14px;margin-top:8px;font-size:16px;background:#ffe08a}
+.empty{background:#fff;border-radius:22px;padding:24px;text-align:center;margin:0}
+@media(max-width:480px){article{grid-template-columns:minmax(0,1fr)}.who,.card{margin-bottom:-6px}.say{border-radius:4px 22px 22px 22px}}
+</style>
+</head>
+<body>
+<header><h1>한마디함</h1><p id="sum" role="status">글을 가져오고 있어요</p>
+<nav id="nav"></nav></header>
+<main id="list"></main>
+<script>
+{
+const $=i=>document.getElementById(i), TAB=1626463264, SEEN='seen-count', KEY='box-key';
+// 시트를 읽는 열쇠는 이 파일에 적지 않는다. 주소의 # 뒤에 붙여 한 번 열면 이 브라우저가 기억한다
+let key=/^#(2PACX-[\w-]+)$/.exec(location.hash)?.[1];
+try{key?localStorage.setItem(KEY,key):key=localStorage.getItem(KEY)}catch{}
+const url=key&&`https://docs.google.com/spreadsheets/d/e/${key}/pub?gid=${TAB}&single=true&output=csv`;
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const csv=s=>{const rows=[[]];let v='',q=false;
+ for(let i=0;i<s.length;i++){const c=s[i];
+  if(q){if(c==='"'){if(s[i+1]==='"'){v+='"';i++}else q=false}else v+=c}
+  else if(c==='"')q=true;
+  else if(c===','){rows.at(-1).push(v);v=''}
+  else if(c==='\n'){rows.at(-1).push(v);v='';rows.push([])}
+  else if(c!=='\r')v+=c}
+ rows.at(-1).push(v);return rows.filter(r=>r.some(x=>x))};
+// "2026. 12. 28 오후 5:03:21"과 "2026-12-28 17:03:21"을 순서대로 세울 수 있게 바꾼다
+const when=s=>{const n=(s.match(/\d+/g)||[]).map(Number);let h=n[3]||0;if(/오후|PM/i.test(s)&&h<12)h+=12;if(/오전|AM/i.test(s)&&h===12)h=0;return Date.UTC(n[0]||0,(n[1]||1)-1,n[2]||1,h,n[4]||0,n[5]||0)};
+// 만들면서 보낸 시험 글은 숨긴다: 이 때까지 온 글과, 한마디가 [시험]으로 시작하는 글
+const START=Date.UTC(2026,11,28,17,50);
+let seen=0,all=[],pick='모두',bad=false;
+try{seen=+localStorage.getItem(SEEN)||0}catch{}
+// 기록을 한마디 칸에 붙인 사람도 있어서, 기록이 시작되는 줄을 찾아 나눈다
+const split=s=>{const m=/(^|\n)(\[게임 기록\]\n|(?=[^\n]{1,30} 데모 [^\n]*\n환경: |보물을 지킨 시간 \d|\d+-\d+ (?:깸|못 깸) ))/.exec(s);return m?[s.slice(0,m.index).trim(),s.slice(m.index+m[0].length).replace('[게임 기록]\n','')]:[s.trim(),'']};
+const draw=()=>{
+ $('nav').replaceChildren(...['모두',...new Set(all.map(x=>x.game))].map(n=>{const b=el('button','',n==='모두'?n:n+' '+all.filter(x=>x.game===n).length);b.setAttribute('aria-pressed',n===pick);b.onclick=()=>{pick=n;draw()};return b}),
+  Object.assign(el('button','','새로 고침'),{onclick:load}));
+ const show=all.filter(x=>pick==='모두'||x.game===pick);
+ $('list').replaceChildren(...show.map(x=>{
+  const a=el('article'),box=el('div','say'),top=el('div','top');
+  let face;
+  if(x.game==='Cardwalk'){face=el('div','card','♥♠♦♣'[x.no%4]);face.style.color=x.no%2?'#2b2140':'#d6336c'}
+  else if(x.game==='내일의 부고')face=el('div','card','?')
+  else{face=el('div','who');face.style.backgroundPosition=`0 -${x.no%6*72}px`}
+  face.setAttribute('aria-hidden','true');
+  if(x.who&&x.who!=='모름')top.append(el('span','from',x.who));top.append(el('span','',x.game),el('span','',x.time));if(x.fresh)top.append(el('span','new','새 글'));
+  const [say,log]=split(x.text),p=el('p','text',say||'(기록만 보냈어요)');box.append(top,p);
+  if(say.length>400||say.split('\n').length>8){p.classList.add('cut');const b=el('button','more','더 보기');b.onclick=()=>{b.textContent=p.classList.toggle('cut')?'더 보기':'접기'};box.append(b)}
+  if(log){const d=el('details');d.append(el('summary','','게임 기록 보기'),el('p','text log',log.trim()));box.append(d)}a.append(face,box);return a}));
+ if(!show.length)$('list').append(el('p','empty',key?'아직 온 글이 없어요.':'여기는 만든 사람이 글을 모아 보는 곳이에요.'));
+};
+async function load(){
+ $('sum').textContent='글을 가져오고 있어요';all=[];bad=false;
+ if(key)try{const r=await fetch(url+'&t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
+  csv(await r.text()).slice(1).forEach((r,no)=>{
+   // 페이지가 첫 줄에 붙인 "[게임: 이름]"으로 나눈다
+   const m=/^\[게임: ([^\]\n]{1,40})\]\n?/.exec(r[1]||'');
+   const rest=(r[1]||'').slice(m?m[0].length:0),w=/^\[보낸 사람: ([^\]\n]{1,40})\]\n?/.exec(rest);
+   all.push({game:m?m[1]:'기타',who:w?w[1]:'',no,time:r[0],text:rest.slice(w?w[0].length:0),at:when(r[0])})});
+  all=all.filter(x=>x.at>START&&!x.text.startsWith('[시험]')).map((x,no)=>({...x,no,fresh:no>=seen}));
+  seen=all.length;
+ }catch{bad=true}
+ all.sort((a,b)=>b.at-a.at||b.no-a.no);
+ try{localStorage.setItem(SEEN,seen)}catch{}
+ const n=all.filter(x=>x.fresh).length;
+ $('sum').textContent=bad?`글을 못 가져왔어요. 인터넷을 확인하고 새로 고침을 눌러 주세요.`:!key?'':`모두 ${all.length}개${n?` · 새 글 ${n}개`:''}`;
+ draw();
+}
+addEventListener('hashchange',()=>location.reload());
+load();
+}
+</script>
+</body>
+</html>

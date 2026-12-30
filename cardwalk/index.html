@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gamgyul Games">
+<meta property="og:title" content="Cardwalk 데모">
+<meta property="og:description" content="포커 카드로 길을 깔아 도둑을 막는 퍼즐">
+<meta property="og:url" content="https://gamgyulgames.github.io/demo/cardwalk/">
+<meta property="og:image" content="https://gamgyulgames.github.io/demo/cardwalk/preview.png?v=d32aa577">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>Cardwalk 데모</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#eef8ff;color:#2b2140;font:18px/1.6 Jua,"Malgun Gothic",sans-serif;word-break:keep-all}
+header{background:#9fddf6;color:#2b2140;text-align:center;padding:28px 16px 0;overflow:hidden;border-bottom:16px solid #7ad860}
+h1{font-size:clamp(40px,9vw,64px);line-height:1.05;margin:0;font-weight:400}
+header p{margin:6px 0 20px;font-size:20px;line-height:1.35}
+.wide{display:block;width:calc(100% + 32px);max-width:none;margin:0 -16px;height:clamp(150px,30vw,330px);object-fit:cover;object-position:55% 50%}
+.row{display:block;width:min(100%,792px);margin:0 auto;padding-top:16px}
+main{width:100%;max-width:640px;margin:0 auto;padding:28px 16px 32px;display:grid;gap:20px}
+section{background:#fff;border-radius:24px;padding:22px;box-shadow:0 6px 0 #00000014,0 0 0 2px #0000000a}
+h2{font-size:26px;line-height:1.2;margin:0 0 10px;font-weight:400}
+p{margin:0 0 10px}.fix{background:#fffdf5;border:3px dashed #ffd23f;border-radius:18px;padding:12px 14px;margin:14px 0 0;font-size:17px}.small{font-size:16px;color:#4a4060;margin:12px 0 0}
+.say{position:relative}.peek{position:absolute;right:26px;bottom:100%;width:72px}
+.btn{display:block;width:100%;border:0;border-radius:18px;background:#ffd23f;color:#2b2140;font:inherit;font-size:24px;padding:14px;text-align:center;text-decoration:none;cursor:pointer;box-shadow:0 5px 0 #0003}
+.btn:hover{filter:brightness(1.05)}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #0003}.btn:disabled{opacity:.6}
+:focus-visible{outline:4px solid #4a6cf7;outline-offset:2px}
+textarea{display:block;width:100%;min-height:230px;resize:vertical;border:3px solid #ffd23f;border-radius:18px;background:#fffdf5;color:inherit;font:inherit;padding:14px;margin-bottom:14px}
+#r{min-height:62px;height:62px;border-width:2px;font-size:16px;margin-bottom:0}
+.lab{display:block;font-size:20px;margin-bottom:6px}.lab span{font-size:16px;color:#4a4060}
+.tip{margin:6px 0 16px}#n{margin:-8px 0 12px;text-align:right}#m:empty{display:none}
+textarea::placeholder{color:#756b88}
+@media(max-width:480px){.small{font-size:15px}}
+.hill{margin-top:auto;height:96px;display:flex;align-items:flex-end;justify-content:center;position:relative;overflow-x:clip}.hill:before{content:"";position:absolute;inset:14px -12% 0;background:#7ad860;border-radius:50% 50% 0 0/50px 50px 0 0}.home{position:relative;color:#2b2140;font-size:18px;padding:8px 12px;margin-bottom:14px}#done{text-align:center}
+.log{position:relative;scroll-margin-top:12px}.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:16px}.slides::-webkit-scrollbar{display:none}
+.log article{flex:0 0 100%;scroll-snap-align:start;text-align:center}.log h3{font-size:21px;line-height:1.3;font-weight:400;margin:0}.log time{font-size:16px;color:#4a4060}.log p{margin:4px 0 0}.new{background:#ffd23f;border-radius:10px;padding:1px 9px;font-size:16px;margin-left:8px;white-space:nowrap}
+.log .shot{height:clamp(200px,52vw,310px);display:flex;gap:10px;justify-content:center;align-items:center;background:#eef8ff;border-radius:16px;padding:8px;margin-bottom:12px}.log img{max-width:100%;max-height:100%;min-width:0;border-radius:10px}
+.turn{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:14px}.turn button{font:inherit;font-size:20px;width:56px;height:46px;border:0;border-radius:14px;background:#ffd23f;color:#2b2140;cursor:pointer;box-shadow:0 4px 0 #0003}.turn button:disabled{opacity:.35;cursor:default}#page{min-width:56px;text-align:center}#since a{color:inherit}
+</style>
+</head>
+<body>
+<header><h1>Cardwalk</h1><p>만들고 있는 게임이에요.<br>놀러 와 줘서 고마워요!</p><img class="wide" src="hero.jpg" alt="카드로 만든 길을 도둑이 걸어가고, 끝에서 파란 마법사가 상자를 지키는 장면"></header>
+<main>
+<section>
+<h2>먼저 해 보기</h2>
+<a class="btn" href="play/">바로 하기</a>
+<p class="small">비밀번호를 넣으면 폰과 PC에서 바로 할 수 있어요.<br>폰은 세워도 눕혀도 할 수 있어요.<br>12월 30일 버전</p>
+<p class="fix" id="since" hidden></p>
+
+</section>
+<section class="say">
+<form id="f"><h2><label for="t">한마디 남기기</label></h2>
+<textarea id="t" maxlength="5000" placeholder="막힌 곳, 헷갈린 곳, 웃긴 순간, 아무 말이나 좋아요!"></textarea>
+<p class="small" id="n" role="status" hidden></p>
+<label class="lab" for="r">게임 기록 <span>안 넣어도 돼요</span></label>
+<textarea id="r" autocomplete="off" maxlength="200000" placeholder="게임을 하고 돌아오면 저절로 채워져요"></textarea>
+<p class="small tip">게임을 하면 여기에 저절로 채워져요.<br>어디까지 했는지 담겨 있어요. 개인 정보는 없어요.</p>
+<p class="small tip">받은 비밀번호로 누가 보냈는지 알 수 있어요.</p>
+<button class="btn" id="b">보내기</button>
+<p class="small" id="m" role="status"></p></form>
+<div id="done" hidden tabindex="-1"><h2>고마워요!</h2><p>적어 준 글을 읽고 게임을 고칠게요.</p><button class="btn" id="again">더 적기</button></div>
+</section>
+<section class="log" id="log"><h2>이렇게 바뀌었어요</h2><div class="slides" tabindex="0"><article data-n="15"><div class="shot"><img src="log-touch.jpg" alt=""></div><h3>폰에서 카드가 안 눌리던 것을 고쳤어요<span class="new" hidden>새로 바뀜</span></h3><time>12월 30일</time><p>카드를 누를 때 손가락이 조금만 움직여도 안 골라지던 오류예요. 이제 끌던 카드를 칸 위에서 놓아도 잘 들어가요. 알려 줘서 고마워요!</p></article><article data-n="14"><div class="shot"><img src="log-frog.jpg" alt=""></div><h3>동물이 진짜 동물 같아졌어요<span class="new" hidden>새로 바뀜</span></h3><time>12월 30일</time><p>개구리가 납작 엎드려 폴짝 뛰어요. 다른 동물 손님도 모두 새 모습이에요. 도감과 모자 창을 나눠서, 모자는 마법사를 크게 보며 써 볼 수 있어요. 첫 화면의 마법사를 눌러도 열려요.</p></article><article data-n="13"><div class="shot"><img src="log-hit.jpg" alt=""></div><h3>밟는 순간 바로 맞아요<span class="new" hidden>새로 바뀜</span></h3><time>12월 30일</time><p>처음 맞을 때 화면이 멈추던 것을 고쳤어요. 플러시는 카드가 차례로 물들고, 도둑이 마지막 칸을 밟자마자 맞아요. 다른 구역으로 넘어갈 때는 구역 이름이 나와요.</p></article><article data-n="12"><div class="shot"><img src="log-fall.jpg" alt=""></div><h3>도둑이 뒤로 넘어져요<span class="new" hidden>새로 바뀜</span></h3><time>12월 29일</time><p>빙글빙글 날아가지 않고 뒤로 쿵 넘어져요. 스트레이트 플러시와 파이브카드의 번쩍임도 줄였어요.</p></article><article data-n="11"><div class="shot"><img src="log-cards2.jpg" alt=""></div><h3>숫자 카드에도 그림이 생겼어요<span class="new" hidden>새로 바뀜</span></h3><time>12월 29일</time><p>숫자마다 게임 속 그림이 하나씩 있어요. 겹쳐 들고 있어도 숫자와 무늬가 다 보여요. 예전처럼 단순한 카드는 설정에서 고를 수 있어요.</p></article><article data-n="10"><div class="shot"><img src="log-island.jpg" alt=""></div><h3>땅이 넓은 섬이 됐어요<span class="new" hidden>새로 바뀜</span></h3><time>12월 29일</time><p>할머니 집과 연못, 숲이 생겼어요. 구역마다 모습이 달라요.</p></article><article data-n="9"><div class="shot"><img src="log-talk.jpg" alt=""></div><h3>마법사 말풍선이 부드러워졌어요<span class="new" hidden>새로 바뀜</span></h3><time>12월 29일</time><p>머리 위 느낌표는 없앴어요. 마법사를 누르면 귀띔을 다시 들을 수 있어요.</p></article><article data-n="8"><div class="shot"><img src="log-sky.jpg" alt=""><img src="log-rocket.jpg" alt=""></div><h3>하늘에 뜬 땅, 새 타격감, 진짜 폭죽<span class="new" hidden>새로 바뀜</span></h3><time>12월 29일</time><p>족보가 셀수록 도둑이 더 세게 맞아요. 폭죽 칸에서는 로켓이 솟았다가 한 번 더 터져서 피해가 두 배가 돼요. 모자마다 몸짓도 달라요.</p></article><article data-n="7"><div class="shot"><img src="log-turn.jpg" alt=""></div><h3>맵이 부드럽게 돌아가요<span class="new" hidden>새로 바뀜</span></h3><time>12월 29일</time><p>땅을 잡고 옆으로 끌면 돌아가요. 이제 중간에 안 막히고, 돌려도 칸 크기가 거의 그대로예요.</p></article><article data-n="6"><div class="shot"><img src="log-open.jpg" alt=""></div><h3>구역마다 시작 장면이 생겼어요<span class="new" hidden>새로 바뀜</span></h3><time>12월 29일</time><p>구역에 처음 들어가면 짧은 이야기가 나와요. 첫 단계를 깨면 그 구역의 나머지 단계가 한꺼번에 열려요.</p></article><article data-n="5"><div class="shot"><img src="log-hit.jpg" alt=""></div><h3>족보가 팡팡 터져요<span class="new" hidden>새로 바뀜</span></h3><time>12월 29일</time><p>도둑이 족보에 걸리면 카드가 차례로 터지고, 소리도 더 시원해졌어요.</p></article><article data-n="4"><div class="shot"><img src="log-cards.jpg" alt=""></div><h3>카드에 그림이 생겼어요<span class="new" hidden>새로 바뀜</span></h3><time>12월 29일</time><p>카드를 끌어다 놓을 수도 있어요. 단순한 카드가 좋으면 설정에서 바꿀 수 있어요.</p></article><article data-n="3"><div class="shot"><img src="log-fan.jpg" alt=""></div><h3>카드를 부채처럼 펼쳐 들어요<span class="new" hidden>새로 바뀜</span></h3><time>12월 29일</time><p>PC에서 손에 든 카드가 진짜 카드 게임처럼 펼쳐져요. 아래를 가리던 검은 띠도 없앴어요.</p></article><article data-n="2"><div class="shot"><img src="log-tall.jpg" alt=""></div><h3>폰을 세워 들고 할 수 있어요<span class="new" hidden>새로 바뀜</span></h3><time>12월 29일</time><p>맵이 화면에 꽉 차고, 움직임도 더 부드러워요.</p></article><article data-n="1"><div class="shot"><img src="log-bonus.jpg" alt=""></div><h3>1~3구역이 쉬워졌어요<span class="new" hidden>새로 바뀜</span></h3><time>12월 29일</time><p>막히면 마법사가 귀띔해 주고, 구역을 별 셋으로 다 깨면 보너스 단계가 열려요.</p></article></div><div class="turn"><button id="prev" aria-label="더 새것">◀</button><span id="page" role="status"></span><button id="next" aria-label="더 예전 것">▶</button></div></section>
+</main>
+<div class="hill"><a class="home" href="../">다른 게임도 보기</a></div>
+<script>
+{
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSe2_cXw0RCWBcnHYVf2BsQ6CxKlHG0wEGGNx1-qHOeTpktpyw/formResponse',ENTRY='entry.1719213605',KEY='draft-Cardwalk',$=i=>document.getElementById(i),t=$('t'),r=$('r');
+// 구글 설문은 너무 긴 글을 거절하는데(4만 자에서 확인) 이 페이지는 그것을 알 수 없다. 그래서 가운데 줄을 빼고 처음과 끝을 남긴다
+const size=s=>new TextEncoder().encode(s).length;
+const fit=(s,max)=>{
+ if(size(s)<=max)return s;
+ const a=s.split('\n').map(x=>size(x)>max/2?x.slice(0,3000)+' (줄임)':x),head=[],tail=[];let left=max-100;
+ for(let i=0,j=a.length-1,n=0;i<=j;n++){const x=n%2?a[j]:a[i],k=size(x)+1;if(k>left)break;left-=k;if(n%2){tail.unshift(x);j--}else{head.push(x);i++}}
+ return [...head,'(길어서 가운데 '+(a.length-head.length-tail.length)+'줄을 뺌)',...tail].join('\n')};
+const who=()=>{try{return localStorage.getItem('who')||'모름'}catch{return '모름'}};  // 바로 하기에서 넣은 비밀번호의 이름표
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([t.value,r.value]))}catch{}};
+try{[t.value,r.value]=JSON.parse(localStorage.getItem(KEY))||['','']}catch{}
+const count=()=>{const n=t.value.length;$('n').hidden=n<4000;if(n>=4000)$('n').textContent=n<5000?`${n.toLocaleString()} / 5,000자`:'5,000자까지 쓸 수 있어요. 더 있으면 보낸 뒤 "더 적기"를 눌러 주세요.'};
+// 바로 하기가 마지막으로 한 버전의 번호(played-게임)를 적어 둔다. 그 뒤에 바뀐 것에 표시한다. 번호가 없지만 비밀번호를 넣은 적이 있으면 맨 위 하나만
+const all=document.querySelectorAll('.log article');let last=null;try{last=localStorage.getItem('played-cardwalk')??(localStorage.getItem('word')?all.length-1:null)}catch{}
+if(last!==null){let n=0;all.forEach(a=>{if(+a.dataset.n>+last){n++;a.querySelector('.new').hidden=false}});if(n){$('since').hidden=false;$('since').innerHTML=`지난번에 하신 뒤로 ${n}가지가 바뀌었어요.<br><a href="#log">뭐가 바뀌었나 보기</a>`}}
+// 바뀐 것을 한 장씩 넘긴다. 폰에서는 손가락으로 밀어도 된다
+if(all.length>1){const s=document.querySelector('.slides'),at=()=>Math.round(s.scrollLeft/(s.clientWidth+16)),show=()=>{const i=at();$('page').textContent=`${i+1} / ${all.length}`;$('prev').disabled=!i;$('next').disabled=i===all.length-1},go=d=>s.scrollTo({left:(at()+d)*(s.clientWidth+16),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);s.addEventListener('scroll',show,{passive:true});addEventListener('resize',show);show()}
+count();t.addEventListener('input',()=>{save();count()});r.addEventListener('input',save);
+addEventListener('pageshow',()=>{try{r.value=(JSON.parse(localStorage.getItem(KEY))||[])[1]||r.value}catch{}});  // 뒤로 가기로 돌아오면 브라우저가 칸을 예전 글로 되돌려서 다시 읽는다
+addEventListener('storage',e=>{if(e.key===KEY&&e.newValue)try{r.value=JSON.parse(e.newValue)[1]}catch{}});  // 바로 하기에서 기록을 복사하면 여기에 채워진다
+$('f').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const say=t.value.trim(),log=r.value.trim();
+ if(!say&&!log){$('m').textContent='한 글자라도 적어 주세요!';t.focus();return}
+ $('m').textContent='';
+ $('b').disabled=true;$('b').textContent='보내는 중';
+ try{
+  if(!FORM)throw 0;
+  await fetch(FORM,{method:'POST',mode:'no-cors',body:new URLSearchParams({[ENTRY]:'[게임: Cardwalk]\n[보낸 사람: '+who()+']\n'+say+(log?'\n\n[게임 기록]\n'+fit(log,45000-size(say)):'')})});
+  t.value=r.value='';save();count();$('m').textContent='';$('f').hidden=true;$('done').hidden=false;$('done').focus();
+ }catch{$('m').textContent='못 보냈어요. 인터넷을 확인하고 다시 눌러 주세요. 적은 글은 그대로 있어요.'}
+ $('b').disabled=false;$('b').textContent='보내기';
+});
+$('again').addEventListener('click',()=>{$('done').hidden=true;$('f').hidden=false;t.focus()});
+}
+</script>
+</body>
+</html>
