@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>동전부터 별까지 맛보기</title>
+<link rel="icon" href="../../gamgyul.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#ffdf9e;color:#2b2140;font:18px/1.5 Jua,"Malgun Gothic",sans-serif;word-break:keep-all}
+#gate{position:fixed;inset:0;display:flex;overflow:auto;padding:16px}
+form{background:#fff;border-radius:24px;padding:22px 24px;width:min(100%,420px);margin:auto;text-align:center;box-shadow:0 8px 0 #0002}
+#gate img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;display:block;margin-bottom:14px}
+h1{font-size:34px;line-height:1.15;margin:0 0 4px;font-weight:400}p{margin:0 0 12px}.small{font-size:16px;color:#4a4060}#hi{min-height:28px}
+input,.btn,textarea{display:block;width:100%;font:inherit;border-radius:16px;padding:10px;color:inherit}input,.btn{font-size:21px;text-align:center}
+input,textarea{border:3px solid #ffb52e;background:#fffdf5;margin-bottom:12px}textarea{min-height:150px;resize:vertical;padding:12px}
+.btn{border:0;background:#ffb52e;cursor:pointer;box-shadow:0 5px 0 #0003}.btn:disabled{opacity:.6}:focus-visible{outline:4px solid #4a6cf7;outline-offset:2px}#m:empty,#sm:empty{display:none}a{color:inherit}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+#say{position:fixed;left:8px;bottom:8px;border:0;border-radius:14px;padding:6px 12px;font:inherit;font-size:15px;background:#fffdf5d9;color:#2b2140;box-shadow:0 2px 6px #0003;cursor:pointer;z-index:2}
+#box{border:0;padding:0;background:none;width:min(94vw,440px);max-height:96vh;margin:auto}#box::backdrop{background:#120d1899}#box form{width:100%}.row{display:flex;gap:10px;margin-top:4px}.row .btn{flex:1}.plain{background:#eee6f2}
+</style>
+</head>
+<body>
+<div id="gate"><form id="f">
+<img src="../clean.jpg" alt="">
+<h1>동전부터 별까지</h1><p>동전을 닦았더니 온 세상이 먼지투성이</p>
+<p class="small" id="hi" role="status">아직 시험 중인 게임이에요. 비밀번호를 넣어 주세요.</p>
+<label for="p" hidden>비밀번호</label><input id="p" type="password" autocomplete="current-password" placeholder="비밀번호" required>
+<button class="btn" id="b">해 보기</button><p id="m" role="alert"></p>
+<p class="small" style="margin-top:14px">마우스나 손가락으로 문질러요.<br>음악: short-kalimba-loop / extenz (CC0)</p><a class="small" href="../../">돌아가기</a>
+</form></div>
+<button id="say" hidden>한마디</button>
+<dialog id="box"><form id="sf"><h1 style="font-size:26px">한마디 남기기</h1><p class="small">언제 제일 재밌었어요? 언제 그만하고 싶었어요?</p>
+<label for="t" hidden>한마디</label><textarea id="t" maxlength="5000" placeholder="아무 말이나 좋아요!"></textarea><p id="sm" role="status"></p>
+<div class="row"><button type="button" class="btn plain" id="x">닫기</button><button class="btn" id="sb">보내기</button></div>
+<p class="small" style="margin:14px 0 0">받은 비밀번호로 누가 보냈는지 알 수 있어요.<br><a href="../../">다른 게임 보러 가기</a></p></form></dialog>
+<script>
+{
+const LOCK={"salt":"mcFjKdxkvlE2GUltT2IRjQ==","turns":600000,"who":[["03Vr1QgIBZE/9nUg","NseUEozi5e0xYFigSU5qYUT6MJiANtvq81BiOagr32EWxYrfUVR/13d8oTKHJTy7x8K6UeieCS+hGn7YCuah00mXekqd3ISDZhsIq8KfaprpIbO5nhq3G98eCkjTwFsGPSHRx2wS5xw2ukid0YVIQi1Q94NNfE3SKRdPxZXBvVdFzUUnpXISoHKG/mGwuknMF3oTCIGYTU9CWGQMwBLgpIX9pGZYwb5w2TJcV/lPcSg="],["DQqIofJMPBmR/T2E","SC/luVgLivMcpivuXFn4T4VUDQFTUPhkgBgiGmna7V3zPrK05Tk7kvYZ8SblcIjfnjpxj5lzGJehcWSINoD3cm4OZi3TMWoPUg2Jk6BuktjCVYgiTYMGWVqEb4u6l7Nu2+ds45lL7+VGMYoPB3u1pzW7VTJF52J53UeWjnkE+2nrDyhFjeKonpsKqCIacFw39aH8vhWAxUrh4UWtYX+QW5P5EgcRVQ+DbEQRHXWZYH4="],["DcEFueb82Qd5vibP","J0nn2C1qpvBelpu0Se16oCZCGIy9zmC6jvyVEGzqdjkEBpt+X0tjTd5merDC+kSHsVsN0ahq3ZssANVh4JxtPPuJSw3KC9H2mpTXtYwuzubapWUfNiL+adWXyDFcVqaBMp8VFvoi54j6hSBmkS3LrUQCBk5O4GsqKADMLrkugIBi1qlsaYyQAYMu7TE1kfdp2JmWjHOQeJ/Tb2IYL8adI1uWpHVRJiIkAlSZyALi+ck="],["EbcRD00hF2U2CDUl","lbWStd4HY879B1QGBMX0+3phXcNGs9Ev9JdDStaTGMFwyJvl6Fvs9TE8fBLfuMTK20uvwkNqVotNTFVgiUenQsxC8TMxjcnRbsoKLVsge5/z7DivDoOfaixvSPtYlc8odZOUuO3nbbv9qj3OkKV2Ny3drwn0ocMJIavj9H1rM8rtbRH6boaqxcLMlom/eDZJfPjFe1Cxx06xSDWtFsAy1FL+ufxttOt7vvWBmZeqL6I="],["Jq4ypays9tEYvTR5","KOW3KQdSabMT9MeUtgQgnLTI/RZsD9+dwJaZQb9b1oDnSHm7BIPxMCwLo+/1HGx08oAOvnRzLxkBaMc91fYtKg4biPkxXjWTsx+0ugK8jXc27FsVx2gA7a5f/i7qaHQCGruDQ3LKTrS4dvvORzW+EEN6ekz0xMWcDTLVZA2TbfeKPbw91RIUyUZlWNmcuVw+byrrhbr/nf27AYpxsYUzg5GOwdl5r62owmSTzY2vFFo="],["K9NRDPy5Na/Zsv2T","kyKMetd30UkQpuaJeBO5Ds4c7FqB+Aov9h/EOmdOaS7fouSR//RgvOjrEwRgnUNlONVfwii9wVNIc1zucMVLvV4Lon7ySzR1W2AO5RISIBQ4DtkKc1eK5LYgKoKWGsaFenAzS1Fp5Sn/Mm22akA3zZ3zZq3lxDevRTACPpF+wKpck8UP48an2wwlc5R6uJW7inMFsS5iUxhTrlqUm7zUhhkzdhb8VUSiAtdLlV+sN0M="],["N4Lkq3yXtliV5fE9","yuWXFrqG/q0E9CLqWna4kHkTJW84LUCAJZZSJNhismkRgtpiXKMu1WPO6JL664vc9mGNsCV4hj7n5xHlcVkYC05egiWb8cGlWjMxA0cSZK9Co7X92vldoanerNC+ID+BYA3ly+YCK8BuT3Zw7apX6h/I71lPE9XlCuTm7ePyAWPqHr46u1xT8a1q0qENSqj3xm/MjCFTr9qXaNPHuwRStrH29D25/X+8NfCwiLpc67s="],["P3sHmfCmurdjRFPK","+E8QxOQ41xBLOMo0DGAOhljfOcaXI0vL3yOG2NVNA0ZK1U0Xg6saNHCXlIvFpUVz2WhmpHOA3UIjtk5E88EGEubc9mpzl79X1oNal4d4hb/zmscNnqAWo571clpeN1msaia10mXeZ01a1CijuTKbzYhOYXfLVE5yfWWQAN0yMvhWVU0poU8cAXE1A1aYvmnoMrsIPPNnzgh4BKYO/I8inyHdUsOFjHTnxfBEfyIB/MM="],["QhydxnVpQv5mldZl","rp/cw0i/UY8NuFQF8IEUi23KfEql73t/7rlogo+T+v7KB2GmxxBoQoUXJD7ACAyJJ3zHgaSrYJqxeCMI45qLeRb5lWEjdPfe5w45+XA2QXvEoLPb89CwgxTb8l0dXAPhoJcblmw3EffmNU+2wuLSw4LE+cC+RcyqSef+AFmTG1nA6SHjDrYy9wgM1SNQwRd664l8UyigxewqeLdk7qFzoaCpb9ydOKb2wPh63wsosjg="],["XIrVC4dftCK5LWdK","ufK4WFk3A3jlnQTIplNoGwivVQEclfYY3LmuVU7X0xRGlLsMYt7l9pjn7akZ6rYCdiMeuOkfSPiu5op590d0ISehaPD2AHpwmkm+EAku/VSHjUX/OlEENzYUIcyqJboV//6rrVz02eP4UHoKUEcvrEZWTywP0+CN/gRRmHaOmMoyzzQojmbPD7h5NgR+LtGA/YrX79ZfRUCZ3Hp2+HeIMcRc/aoJlV2rUQktRRggd0s="],["crjO/LaufmIBKLY6","rai5tiB8dQQdITRoLsI3HMJj94FVvGLD801DloC3Bx6eb59C45wkN/qO8HYobqqQg+I+yl0xeqJOPCfYWZZqwq7YuuNWqUEyt2Lrg0m7mhV5gDdQHTrgboAevBOVGN6TbVTVt5WqmjBnM/n4xT79AVklXLyHVvmFbrvAiMNLnpGDg9Tr7YwXjowvpEWxpF/oikHm4012CPnC8JWb6XF36b+2/duZzEpht2CY/7c7IFU="],["dmu4rRNcMZNVE3hs","1V3bQY9D7NPdaanpWMvxATJA747POpjJBwpzb/oo5VzE9EFXdjC9vCvwo+BZ9PuDdvmShVHVy9ZS4V4xOtlPQSTnqcqxrF3J+NLVuu3AkI8BNnUXhnEyjk0GWSSo50hsSr95UFcE0fioyOClIcq1Jez8narj+KRkfQtoKfKdOE9O30EMjcspL5QOZGYwv0ds+wex2Y8t4EPHGWvszZKKdLa0u0cnvuKi4lfGbrP9fOI="],["iyt41sjfxvOMc33+","AxvEdbgIsslxycmunfMccHr8BmP+ODI/24WkygZGtqMQsSo23o1DkOzulEE/aEelZiC8PTU1qvw3PBlAYgt8mvOgSE76a2bhIdNUehEIoHxb/ULDGBFNpDWsexErx5/I+F8ojL8qCdvQ4IO2bk4o85eJTBg77yfumMabKPbU4UiDIGURE7tvrclGb3ftqZTwsVDS0Z76tpO+0FQj3h6pR6yU8ulOW/jsvzU+JvR5HFc="],["jPKIfyNNyx9kx+SF","1G5ctBmuflOfDpcf+P1IT7DRJFx9k/R0futSVqhN0Kp7uzbdt5gE3tEkWviwMYcoiUrgVMGOubxco/RNzjuMiViH4uda1dcZcZ9AIDqnJ/IYFI7ND6eM/o+7r2zyfHYm7NgXDcMoB4HvsNhaUHrs623zWElkY/ppUSoWSBfru2vPbRnvCmlN1PtyMX+psGa0ET+coJDnJ8LyToH4AKk+Zz6DMpDr2Mj4i/h+e/Ne8Xc="],["wAu6C+83b7GK+dPU","Slwel2RG6G1PLKNIQ4JTdSSobDYpIANe5IluryutgWZh+eLqiBPhNd08kLVeMVb8UPvOYXQZYPmESi7eDnllconUHIHDf+KBZ2YfItXONWSjV89pmnugCe562djWJLC+116j9LffsC/n9AiuHhvXr05BsK4nBt/MKt4vZ2K6z+/UiGfPE2OX7DwtJPCVKmEapR5LsWXLOimLXdQplr3qVNpNFQzp6ccByusAQ8/5AKw="],["yrjLeyeJXLlOd7FA","HJ1diFsEAkdyObMUfGoiZ7EbPbZMidUYWIjb11GKfmphRAXLiCspSTWKslyvvvJxU0MWfJpNVtlWx0khNhS4945JbBVKB/kO0RSHc9+LWBjj6q9DU4SL6QemBdf11KCVfGTvYIxILLVGYBxN+ys+Yrzfp6hXQo2PqlfPnfMOLznO1vWitlzylpiWd0dZBJFZWYmVrn98Raocffw5+q8k3Ri/lhFt3Hv4JIVPOr3929I="]]},IV='tU/62/cBFqVHmTYL',FORM='https://docs.google.com/forms/d/e/1FAIpQLSe2_cXw0RCWBcnHYVf2BsQ6CxKlHG0wEGGNx1-qHOeTpktpyw/formResponse',ENTRY='entry.1719213605',$=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const unlock=async word=>{const raw=await crypto.subtle.importKey('raw',new TextEncoder().encode(word),'PBKDF2',false,['deriveKey']),key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:un(LOCK.salt),iterations:LOCK.turns},raw,{name:'AES-GCM',length:256},false,['decrypt']);
+ for(const [iv,d] of LOCK.who)try{const [k,who]=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(iv)},key,un(d))));try{localStorage.setItem('who',who)}catch{}return await crypto.subtle.importKey('raw',un(k),'AES-GCM',false,['decrypt'])}catch{}throw 0};
+let file;const load=()=>file??=fetch('game.bin?v=f491257a4702').then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).catch(e=>{file=null;throw e});load().catch(()=>{});
+try{$('p').value=localStorage.getItem('word')||''}catch{}
+$('f').onsubmit=async e=>{e.preventDefault();$('b').disabled=true;$('m').textContent='';$('hi').textContent='여는 중이에요…';const word=$('p').value.trim().toLowerCase();let key;
+ try{key=await unlock(word)}catch{$('m').textContent='비밀번호가 달라요. 다시 확인해 주세요.';$('hi').textContent='';$('b').disabled=false;$('p').select();return}
+ try{localStorage.setItem('word',word)}catch{}
+ try{const small=await crypto.subtle.decrypt({name:'AES-GCM',iv:un(IV)},key,await load()),html=await new Response(new Blob([small]).stream().pipeThrough(new DecompressionStream('gzip'))).blob(),f=document.createElement('iframe');
+  f.allow='autoplay';f.title='동전부터 별까지';f.src=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));f.onload=()=>{$('gate').remove();$('say').hidden=false;f.focus();f.contentWindow.focus()};document.body.prepend(f)
+ }catch(x){console.error(x);$('hi').textContent='';$('m').textContent='게임을 못 열었어요. 새로 고침 해 주세요. 그래도 안 되면 크롬이나 엣지에서 열어 주세요.';$('b').disabled=false}};
+$('say').onclick=()=>{$('sm').textContent='';$('box').showModal()};const shut=()=>{$('box').close();document.querySelector('iframe')?.contentWindow.focus()};$('x').onclick=shut;
+$('sf').onsubmit=async e=>{e.preventDefault();const say=$('t').value.trim();if(!say){$('sm').textContent='한 글자라도 적어 주세요!';return}$('sb').disabled=true;let who='모름';try{who=localStorage.getItem('who')||who}catch{}
+ try{await fetch(FORM,{method:'POST',mode:'no-cors',body:new URLSearchParams({[ENTRY]:'[게임: 맛보기 동전부터 별까지]\n[보낸 사람: '+who+']\n'+say})});$('t').value='';$('sm').textContent='고마워요! 잘 읽을게요.'}catch{$('sm').textContent='못 보냈어요. 인터넷을 확인하고 다시 눌러 주세요.'}$('sb').disabled=false};
+}
+</script>
+</body>
+</html>

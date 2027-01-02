@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>느린 손 맛보기</title>
+<link rel="icon" href="../../gamgyul.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#ffd9b8;color:#2b2140;font:18px/1.5 Jua,"Malgun Gothic",sans-serif;word-break:keep-all}
+#gate{position:fixed;inset:0;display:flex;overflow:auto;padding:16px}
+form{background:#fff;border-radius:24px;padding:22px 24px;width:min(100%,420px);margin:auto;text-align:center;box-shadow:0 8px 0 #0002}
+#gate img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;display:block;margin-bottom:14px}
+h1{font-size:34px;line-height:1.15;margin:0 0 4px;font-weight:400}p{margin:0 0 12px}.small{font-size:16px;color:#4a4060}#hi{min-height:28px}
+input,.btn,textarea{display:block;width:100%;font:inherit;border-radius:16px;padding:10px;color:inherit}input,.btn{font-size:21px;text-align:center}
+input,textarea{border:3px solid #f79a6a;background:#fffdf5;margin-bottom:12px}textarea{min-height:150px;resize:vertical;padding:12px}
+.btn{border:0;background:#f79a6a;cursor:pointer;box-shadow:0 5px 0 #0003}.btn:disabled{opacity:.6}:focus-visible{outline:4px solid #4a6cf7;outline-offset:2px}#m:empty,#sm:empty{display:none}a{color:inherit}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+#say{position:fixed;left:8px;bottom:8px;border:0;border-radius:14px;padding:6px 12px;font:inherit;font-size:15px;background:#fffdf5d9;color:#2b2140;box-shadow:0 2px 6px #0003;cursor:pointer;z-index:2}
+#box{border:0;padding:0;background:none;width:min(94vw,440px);max-height:96vh;margin:auto}#box::backdrop{background:#120d1899}#box form{width:100%}.row{display:flex;gap:10px;margin-top:4px}.row .btn{flex:1}.plain{background:#eee6f2}
+</style>
+</head>
+<body>
+<div id="gate"><form id="f">
+<img src="../cat.jpg" alt="">
+<h1>느린 손</h1><p>서두르면 달아나고, 느리면 다가와요</p>
+<p class="small" id="hi" role="status">아직 시험 중인 게임이에요. 비밀번호를 넣어 주세요.</p>
+<label for="p" hidden>비밀번호</label><input id="p" type="password" autocomplete="current-password" placeholder="비밀번호" required>
+<button class="btn" id="b">해 보기</button><p id="m" role="alert"></p>
+<p class="small" style="margin-top:14px">마우스나 손가락을 천천히 움직여요.<br>음악: snowfall / Kistol (CC0)</p><a class="small" href="../../">돌아가기</a>
+</form></div>
+<button id="say" hidden>한마디</button>
+<dialog id="box"><form id="sf"><h1 style="font-size:26px">한마디 남기기</h1><p class="small">언제 제일 재밌었어요? 언제 그만하고 싶었어요?</p>
+<label for="t" hidden>한마디</label><textarea id="t" maxlength="5000" placeholder="아무 말이나 좋아요!"></textarea><p id="sm" role="status"></p>
+<div class="row"><button type="button" class="btn plain" id="x">닫기</button><button class="btn" id="sb">보내기</button></div>
+<p class="small" style="margin:14px 0 0">받은 비밀번호로 누가 보냈는지 알 수 있어요.<br><a href="../../">다른 게임 보러 가기</a></p></form></dialog>
+<script>
+{
+const LOCK={"salt":"uxQXcQaTmThUnSpv7g7DHg==","turns":600000,"who":[["5fbYNGm+r4kbK40M","oMuobSn4zqvkx6f3ZAf0hiTlj5dOrwMBBAd+6sHDVkx0qEKCiymT6cm74iVTnI1gI+k75JguJyslFAZs9/MvCO3fyq3u8l3inen6O3oW+ufVT0c25Tc3yHusOMR6HbIUR0uqBfVUbXzvNoE/RhyLkIaoWemlMFyX57f9aKTq+wGWGfJTRssPeAQiw+IooT7AKV14Fvcns9ySMGneexZox4FAWdD+w1Z5Cld/4V/WGlA="],["8VYKa5+XDRyKvCa5","ZU9kSJivyc48PseeBTq5m+bXXUvUHA1e+WP9gGKWMRC5uHAjNOqlzwCGzW7bjvo00gv/0XKor7o1dWFGrm/RfaVjcQIls1i49QvLHM3NOfHzCed2AmLktlO1OX4qpo2Qj1etgB//I9jz5WWErgO2BZ1SPQWtuac30/D+Ny93hcnEV1efH8ygADXnEnVj9xGK/RNq/Aj8l4+5DnXNnd7+vYCqlcKNJGiUECnRnv+TtFk="],["8gAVyCAf6oyQCUaD","WuBX90Nrm82nnMbq3mYT5puwU5OZG8IqWxsehCsKqoZe5X32UGh3GkwXii2u5mhQW4LJ+2pOlCHU1DV7d7fQfMOLzoh6DCGnHZwXrd9nPwwBlv4Rk/pvxAOEy5e8PtQ6cepNsYy12VJP75Yc5J1oZMXwQXmFALn2IUn6v6VkIu4dscJp1xGiZrP9nwu29wyVJ/BIkKdG6/JWZtEd6BhUngbr6hrqXt6/vCgBftUV0gs="],["EXIqWPBSDyP6Taj/","xkBBQKuPY4x8pdnd4XumAtTOfOEQW1IF5o55HeWBlWVjdRzpY/OJ9I6FQPiGJm/zxLDdzKKfiBnDTwu+HPEMmgBMns5RUws3baU9jL11DzouRnEgwh6cEkIK5bGYrkCmFH90UiC9totu6lkCxTo0LXykx8eUe7sLVN3qbokT/bwubplay+ssjbwhW+m0ReBuVy/PYfbfGr+xkYtLk/haE1ja2UwYXPBI8aybmlLTtTA="],["InCPB5iYYFdFyXd4","NWo9WtzUA7ZIi+GLgzCAtmp/+MavvhZGoKdBxIHUTLA8R5Xvd/HGK0L6s6YPnhCO8D+6ZDr2sJwlOCXe29+LMoFRUhl2WBWc466x84vPFjrNxxfn8b+Kj3MBm2I7GKP3p5z4vItnfAozKeohsdavYC4QT1HZzYlstXcSoPy9unlUVxE+3A0VUyvkhyXsaRTODgXT2xu6f2kxi3yWA5C0Yg6fMonASAz72Xd6I3lSFKQ="],["LQw3Yln8WNx2imsV","lE5fYHRF4oi/xz+oM+/ymm2+eU3kQZq4DCtk1QWO4NUAZzoLG1FQ666PJMxMuURE6ZeGYQcD2jYAz+S+giXifVYqBOyhes13bLJ+Gh/ZjwDDGvoUdg10fAzrp4VOXIkBdLBTJTKFnLUfkAwYrVIZ2XkcCxyN5XHBdfcOivBLzQ0yc/MNGuB//X1yRI4+b7agx3PmMqcpxKYtFshQk13W6JrFN/g3vDIaUjL5QYf8Gk8="],["Qjl2bqVPz29yUVEw","nfBZxdan+uxDN1cvRdpYfLokDVjzzLnOkgkuUln0wOFfPv57uiUayo9WMzlGad1nltpDvS12VSxeKZDlFTXkJwdVWRHPpHx3I4AbtfL7rBRhCyrcFnvXv9MYA668z0n+q9H+Rc+yMM0/iK9N9STkIGMyJyePlX3z+5YaDC8JkRCiT4UnI8nTzRjMByxVMSypqEaWY++V+s9Hx5vKSRg4Azi0Qof+80gkkhSvqIYJniw="],["TYHVs3lkSBVs0vYE","3gQm6JBypHZhowdMNFwO4/RIYdO/tVW4BhTVEv4SRs+egXtyBp3vTdAH1SPEY6tM7eAgsaS619w9IFCgm8RgvpGZIVGpe7eZu5M/NF+CUZx9k8RVR5Ku+eKi6W3wfK+VbuwliY6xl4NoO8dkrYAIkExAeyjte6uCCgqOce5KF+fNZtC/5F4iYsSP1kj1qUE0JN/M1I28AWyJmdXLmPrqqHfHCrpp/KrmBwhQ/6ImTrM="],["Tf6kd9d8SMh5Utze","j8yR03eT/XyrU+5bT9UazTevwFnW7IfZrztqUCqSQ75Z7/NX0Rn5iSzOm8/Tmo/L0zukL7aWVAJsaIYbEp9Bv+ZiC54Nb7DYcwpV7bMMuAOmtfujc9KgYP1gEp4A9Ne1IqCQkutlDGCBFpJksjicNuCQdEjJW3BlSJ86cNWctvQCxFC4GUaRvZpodMlu10K3a2vskfV2aqdCBtQnrevvTRdvJAUlIVyeEH99rCocJtU="],["WOyxHBvtu3jlK73n","kqNMYEKCKbZaAtqtm4gwoqRznooyG0DpndJDcosBPMjLqfgzGJtpe7tf65FCGEYEGHhZalAkB9jPyeUUayNGLOU7cbzalou004ngKzIgwYCxX4KXFz8UMSokx4hTRLMySBFl+QV9JnwRTC/rsuZ3ttkMN/KxdhHFl3xoydNAJ2/Ld++oeot29i0MLTFdwH+F2sjZN7sgNp3I2zhcMuBgskKaO44nNdvwcmIe/h8KMVc="],["aoj9acIUxvKfORWY","7j/cZ+Ul0u2A94P1lmEGqO0QrHMSYh5c9XevcVyteP0pUEpoEs0w3ldtVOBKLkNAKJq9N8SwxDFwoqeEU2wt/QwSPumbPZIjMW+dH/8o+qoCrux2jAKIwQmcrdeJNkZQTWEc65jDKbrZ6IcDjcydc8i2/+mgpkicnALcsd334KtXP7gOTJlj+FgVIIKIN55GCwV2fl4NonwTzn5EP32Hjf1suq5ehoqD0Rkd823rcXs="],["h2hOWfMuXSlQev3S","Yki4mQwtWKAw5Pndm3Jdk4+XDeaNRnezctiXTL8NdcdKSiSzzMC2G5HB9hIMdHuFhbHbduUJGjnhbE80vi6F73jn0XEVVs4uSyPET+ptWSIdzmZ8ld/Ic9L4FjJYu+048s72y5jJ/VcfIhrIwspSjLcq65tuMMf7mBbRRelbs0McNO9SiI4BTCtjusYNcqy72iQUh87kOoOBBfkl4CozLYXx5H/25FXqygVCgBjWytw="],["iCO3DgyueJIG9ljJ","5GnKYrcRpzvyagLwuPBixHsYvn7vd2dG2dlwEI1yDb5jdtk8BpdUBDzOxDJrtp6+uNV/4/AYcZ/BaG7xlLvSgORTGViEKWdK+5I5pnYSltJ3qxEgkPQet83kxRZyqwlLH2tYMD2qhB0nPkzORJmOUT0u7kFPvB5i7qVbkqva3DSpaS4tRLfP4TjKAN/6xNiHpEkTKyZzZAOcRLyieM4arc2StHxsUoFiNvP8xIx/Bo8="],["klJmvey8VrfWqtGM","rP27vPH2xsF38sfCXnoHA9HXp0fFKj+kl6YDNP5xUs/bxjlMkTpZ3Y0qIEIRnorT3lWDSVkNkiPmYGzzveN8fivn5QOvkBjjJQMvRYKFXkBVXcHtbf/mDYqPr27JCOtjgxPM+4z69skVPnwY3ra4ECa0evGcp0bDHFV9WqfIUHIl4p6qqhH4YXSO/A7osiu2pROCOyjn7gPJDtmdvbmassg1zOc3jzoXauxV4XNEj6A="],["mB05Ip0lRC+6j1ab","YFUGwlLAPr31kOp+cngM4nZFQZ59X/VQeYjt6PbBE6NmlEqLr3Pbit5tHtH5zT0sF1BQ/ZlzxE/kyPGm4GjaHI61asuH94UsbLnQ4ml72wVQzCF5megAP6V0P4tn6M7ODqD2ffA/X/qMNOM1W7ZCZoYL6+asluxHv/7Kxy+rTc14OQHd1eOoTbG1shzJiWbjXNRRMjgVInhLO4oaf8LEu6t3M2sKsw3dE7soVNE7qvk="],["zfI7sjF+p1Y+oGK5","YruFpNq9RTkVVJLrT0nV2qbs+TZjYA10+NtBv0NaAH5mL1rQ0x8PcyRNbbog3qPhr1RDH017AB2Mp7CUvbBDm4SdQ0j7jrZsc4hv1CbD9XbK+GOoDqTjZ7xkSCinCh27rHoRm7hGsyD7q+vgcdrK+Mtp6E0QsVyCqglQVo98Jki7uxNTC4PVgJM3QZZ38Fn2MH2kcduNnP4z1vi8ffBqTU/i4MKc9+UooHqmDJsbCCU="]]},IV='kFv02CQicRTe27X7',FORM='https://docs.google.com/forms/d/e/1FAIpQLSe2_cXw0RCWBcnHYVf2BsQ6CxKlHG0wEGGNx1-qHOeTpktpyw/formResponse',ENTRY='entry.1719213605',$=i=>document.getElementById(i),un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const unlock=async word=>{const raw=await crypto.subtle.importKey('raw',new TextEncoder().encode(word),'PBKDF2',false,['deriveKey']),key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:un(LOCK.salt),iterations:LOCK.turns},raw,{name:'AES-GCM',length:256},false,['decrypt']);
+ for(const [iv,d] of LOCK.who)try{const [k,who]=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(iv)},key,un(d))));try{localStorage.setItem('who',who)}catch{}return await crypto.subtle.importKey('raw',un(k),'AES-GCM',false,['decrypt'])}catch{}throw 0};
+let file;const load=()=>file??=fetch('game.bin?v=07f4b98ac1bb').then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).catch(e=>{file=null;throw e});load().catch(()=>{});
+try{$('p').value=localStorage.getItem('word')||''}catch{}
+$('f').onsubmit=async e=>{e.preventDefault();$('b').disabled=true;$('m').textContent='';$('hi').textContent='여는 중이에요…';const word=$('p').value.trim().toLowerCase();let key;
+ try{key=await unlock(word)}catch{$('m').textContent='비밀번호가 달라요. 다시 확인해 주세요.';$('hi').textContent='';$('b').disabled=false;$('p').select();return}
+ try{localStorage.setItem('word',word)}catch{}
+ try{const small=await crypto.subtle.decrypt({name:'AES-GCM',iv:un(IV)},key,await load()),html=await new Response(new Blob([small]).stream().pipeThrough(new DecompressionStream('gzip'))).blob(),f=document.createElement('iframe');
+  f.allow='autoplay';f.title='느린 손';f.src=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));f.onload=()=>{$('gate').remove();$('say').hidden=false;f.focus();f.contentWindow.focus()};document.body.prepend(f)
+ }catch(x){console.error(x);$('hi').textContent='';$('m').textContent='게임을 못 열었어요. 새로 고침 해 주세요. 그래도 안 되면 크롬이나 엣지에서 열어 주세요.';$('b').disabled=false}};
+$('say').onclick=()=>{$('sm').textContent='';$('box').showModal()};const shut=()=>{$('box').close();document.querySelector('iframe')?.contentWindow.focus()};$('x').onclick=shut;
+$('sf').onsubmit=async e=>{e.preventDefault();const say=$('t').value.trim();if(!say){$('sm').textContent='한 글자라도 적어 주세요!';return}$('sb').disabled=true;let who='모름';try{who=localStorage.getItem('who')||who}catch{}
+ try{await fetch(FORM,{method:'POST',mode:'no-cors',body:new URLSearchParams({[ENTRY]:'[게임: 맛보기 느린 손]\n[보낸 사람: '+who+']\n'+say})});$('t').value='';$('sm').textContent='고마워요! 잘 읽을게요.'}catch{$('sm').textContent='못 보냈어요. 인터넷을 확인하고 다시 눌러 주세요.'}$('sb').disabled=false};
+}
+</script>
+</body>
+</html>

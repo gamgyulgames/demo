@@ -45,6 +45,9 @@ h2{font-size:32px;line-height:1.2;margin:0 0 4px;font-weight:400}
 .soon b{position:absolute;left:50%;top:50%;font-weight:400;font-size:34px;line-height:1;padding:20px 30px;background:#fff6dc;border:5px solid #7a4a22;border-radius:14px;box-shadow:0 7px 0 #0004;white-space:nowrap;translate:-50% -30%;transform-origin:50% -58px;animation:sway 4s ease-in-out infinite}
 .soon svg{position:absolute;left:0;bottom:100%;width:100%;height:58px;margin-bottom:-12px;overflow:visible}
 @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
+.taste{width:100%;max-width:980px;margin:0 auto;padding:0 20px 44px;text-align:center}.taste h2{font-size:28px;margin:0}.taste p{margin:2px 0 14px;color:#4a4060}.taste div{display:grid;gap:14px;grid-template-columns:repeat(4,1fr)}
+.taste a{transform:none!important;border-width:4px;border-radius:20px;box-shadow:0 5px 0 #7a3d0a30;padding-bottom:10px}.taste a:hover{translate:0 -5px}.taste img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:15px;display:block}.taste b{font-weight:400;font-size:20px;line-height:1.25;margin-top:8px}.taste span{font-size:15px;line-height:1.3;color:#4a4060;padding:0 6px}
+@media(max-width:760px){.taste div{grid-template-columns:repeat(2,1fr)}}
 .go{margin-top:auto;border-radius:18px;padding:12px;text-align:center;font-size:22px;box-shadow:0 5px 0 #0003}
 .hill{margin-top:auto;position:relative;height:110px;overflow-x:clip}
 .hill:before{content:"";position:absolute;inset:34px -12% 0;background:#8fcf6a;border-radius:50% 50% 0 0/70px 70px 0 0}
@@ -59,6 +62,7 @@ h2{font-size:32px;line-height:1.2;margin:0 0 4px;font-weight:400}
 <header><h1><img src="logo.png" alt="Gamgyul Games"></h1><p>해 보고 싶은 게임을 골라 주세요!</p></header>
 <main><a href="cardwalk/" data-key="cardwalk" data-n="16"><div class="pic" style="background:linear-gradient(#9fddf6 150px,#7ad860 0)"><img class="wide" src="cardwalk/hero.jpg" alt="카드로 만든 길을 도둑이 걸어가고, 끝에서 파란 마법사가 상자를 지키는 장면"></div><div class="in"><h2>Cardwalk</h2><p>포커 카드로 길을 깔아 도둑을 막는 퍼즐</p><span class="go" style="background:#ffd23f">놀러 가기</span></div></a>
 <a href="lairkeeper/" data-key="lairkeeper" data-n="10"><div class="pic" style="background:linear-gradient(#ffe08a 150px,#8fcf6a 0)"><img class="row" data-cut="0 20.77 35.62 53.85 66.69 83.62 100" src="lairkeeper/family.webp" alt="굴 식구들이 한 줄로 서 있는 모습"></div><div class="in"><h2>Lairkeeper</h2><p>카드를 줄 세워 굴을 지키는 카드 게임</p><span class="go" style="background:#ff9f5a">놀러 가기</span></div></a></main>
+<section class="taste"><h2>다음 게임 맛보기</h2><p>아직 시험 중인 게임이에요. 해 보고 한마디 남겨 주세요!</p><div><a href="taste/clean/"><img src="taste/clean.jpg" alt="" loading="lazy"><b>동전부터 별까지</b><span>동전을 닦았더니 온 세상이 먼지투성이</span></a><a href="taste/cat/"><img src="taste/cat.jpg" alt="" loading="lazy"><b>느린 손</b><span>서두르면 달아나고, 느리면 다가와요</span></a><a href="taste/farm/"><img src="taste/farm.jpg" alt="" loading="lazy"><b>하루 한 획</b><span>하루에 선 하나로 가꾸는 밭</span></a><a href="taste/turtle/"><img src="taste/turtle.jpg" alt="" loading="lazy"><b>거북이 이사</b><span>둘이서 한 화면으로 해요</span></a></div></section>
 <div class="hill" aria-hidden="true"><img src="gamgyul.svg" alt="" style="--s:76px;--x:9%;--y:34px;--r:-14deg"><img src="gamgyul.svg" alt="" style="--s:52px;--x:calc(9% + 66px);--y:32px;--r:12deg"><img src="gamgyul.svg" alt="" style="--s:64px;--x:82%;--y:36px;--r:10deg"><img src="gamgyul.svg" alt="" style="--s:46px;--x:60%;--y:52px;--r:-8deg"></div>
 <script>
 // 마지막으로 한 뒤에 바뀐 게임에 표시한다(번호는 바로 하기가 적어 둔다)
